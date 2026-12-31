@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy New Year 2027 ❤</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-family:Arial,sans-serif;
+    color:white;
+    background:radial-gradient(
+        circle at center,
+        #42205d,
+        #17143c,
+        #080819
+    );
+}
+
+/* Fireworks background */
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+}
+
+/* Main greeting */
+
+.container{
+    position:relative;
+    z-index:2;
+    width:90%;
+    max-width:600px;
+    padding:35px 20px;
+}
+
+/* Welcome text */
+
+.welcome{
+    color:#ffd700;
+    letter-spacing:5px;
+    font-size:14px;
+    animation:fadeIn 2s;
+}
+
+/* Happy New Year */
+
+h1{
+    font-family:Georgia,serif;
+    font-size:clamp(38px,8vw,70px);
+    color:#fff0c5;
+    margin-top:20px;
+
+    text-shadow:
+        0 0 10px gold,
+        0 0 20px orange,
+        0 0 40px #ff0080;
+
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px gold;
+    }
+    to{
+        text-shadow:
+            0 0 25px #ff0080,
+            0 0 45px gold;
+    }
+}
+
+/* Animated year */
+
+.year{
+    font-size:clamp(90px,22vw,170px);
+    font-weight:900;
+
+    background:linear-gradient(
+        45deg,
+        #ffd700,
+        #ff0080,
+        #00eaff,
+        #ffd700
+    );
+
+    background-size:300%;
+
+    color:transparent;
+
+    -webkit-background-clip:text;
+    background-clip:text;
+
+    animation:
+        zoomIn 2s ease,
+        rainbow 5s infinite linear;
+}
+
+@keyframes zoomIn{
+    from{
+        transform:scale(0);
+        opacity:0;
+    }
+    to{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+@keyframes rainbow{
+    to{
+        background-position:300%;
+    }
+}
+
+/* Friendship heading */
+
+h2{
+    color:#ff85c8;
+    font-size:25px;
+    margin:10px 0 20px;
+
+    animation:fadeIn 3s;
+}
+
+/* Wishing message */
+
+#message{
+    font-size:19px;
+    line-height:1.7;
+    min-height:120px;
+    color:#ffffff;
+    text-shadow:0 0 8px #ffffff55;
+}
+
+/* Surprise button */
+
+button{
+    margin-top:20px;
+    padding:15px 30px;
+
+    border:none;
+    border-radius:50px;
+
+    background:linear-gradient(
+        45deg,
+        #ff0080,
+        #ff9800
+    );
+
+    color:white;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+
+    box-shadow:0 0 25px #ff0080;
+
+    animation:pulse 1.5s infinite;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+@keyframes pulse{
+    0%{
+        box-shadow:0 0 10px #ff0080;
+    }
+    50%{
+        box-shadow:0 0 35px #ff0080;
+    }
+    100%{
+        box-shadow:0 0 10px #ff0080;
+    }
+}
+
+/* Signature */
+
+.signature{
+    margin-top:25px;
+    color:#ffd700;
+    font-size:18px;
+    animation:fadeIn 4s;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* Floating hearts */
+
+.heart{
+    position:fixed;
+    bottom:-50px;
+    pointer-events:none;
+    z-index:3;
+    animation:floatUp linear forwards;
+}
+
+@keyframes floatUp{
+    from{
+        transform:translateY(0) rotate(0);
+        opacity:1;
+    }
+
+    to{
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* Surprise popup */
+
+#surprise{
+    display:none;
+
+    position:fixed;
+    z-index:10;
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    width:85%;
+    max-width:450px;
+
+    padding:30px;
+
+    background:linear-gradient(
+        145deg,
+        #301050,
+        #76104d
+    );
+
+    border:2px solid gold;
+    border-radius:25px;
+
+    box-shadow:
+        0 0 40px #ff0080,
+        0 0 70px gold;
+
+    animation:openGift 0.8s ease;
+}
+
+@keyframes openGift{
+    from{
+        transform:
+            translate(-50%,-50%)
+            scale(0);
+        opacity:0;
+    }
+
+    to{
+        transform:
+            translate(-50%,-50%)
+            scale(1);
+        opacity:1;
+    }
+}
+
+#surprise h2{
+    color:gold;
+    font-size:30px;
+}
+
+#surprise p{
+    font-size:19px;
+    line-height:1.7;
+    margin-top:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+
+<div class="container">
+
+    <div class="welcome">
+        ✨ WELCOME TO A NEW BEGINNING ✨
+    </div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <h2>To My Amazing Friends ❤</h2>
+
+    <p id="message"></p>
+
+    <button onclick="openSurprise()">
+        🎁 Open Your Surprise
+    </button>
+
+    <div class="signature">
+        Made with ❤ by NEFFEX JUNIOR
+    </div>
+
+</div>
+
+<!-- Surprise message -->
+
+<div id="surprise">
+
+    <h2>Happy New Year 2027 🎊</h2>
+
+    <p>
+        Dear Friends ❤<br><br>
+
+        Thank you for all the beautiful
+        memories, laughter and friendship.<br><br>
+
+        May 2027 bring you happiness,
+        good health, peace, success
+        and endless smiles.<br><br>
+
+        May every dream come true
+        and every day become a
+        beautiful memory.<br><br>
+
+        Keep smiling and keep shining! ✨<br><br>
+
+        Happy New Year My Friends! ❤
+    </p>
+
+    <button onclick="closeSurprise()">
+        Celebrate 🎉
+    </button>
+
+</div>
+
+<script>
+
+/* TYPEWRITER ANIMATION */
+
+const message = document.getElementById("message");
+
+const wish =
+"May this New Year fill your life " +
+"with happiness, love, success and " +
+"beautiful memories. May our friendship " +
+"remain strong forever! ❤";
+
+let letter = 0;
+
+function typeWriter(){
+
+    if(letter < wish.length){
+
+        message.textContent += wish.charAt(letter);
+
+        letter++;
+
+        setTimeout(typeWriter,60);
+    }
+}
+
+setTimeout(typeWriter,2000);
+
+
+/* FIREWORKS ANIMATION */
+
+const canvas =
+    document.getElementById("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize(){
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+const colors = [
+    "#ffd700",
+    "#ff0080",
+    "#00ffff",
+    "#ff4500",
+    "#ffffff",
+    "#00ff88",
+    "#b983ff"
+];
+
+function createFirework(x,y){
+
+    const color = colors[
+        Math.floor(Math.random()*colors.length)
+    ];
+
+    for(let i=0;i<100;i++){
+
+        const angle =
+            Math.PI*2*i/100;
+
+        const speed =
+            Math.random()*6+1;
+
+        particles.push({
+
+            x:x,
+            y:y,
+
+            vx:Math.cos(angle)*speed,
+            vy:Math.sin(angle)*speed,
+
+            life:1,
+            color:color,
+
+            size:Math.random()*3+1
+        });
+    }
+}
+
+function animateFireworks(){
+
+    ctx.clearRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+    );
+
+    for(let i=particles.length-1;i>=0;i--){
+
+        const p=particles[i];
+
+        p.x+=p.vx;
+        p.y+=p.vy;
+
+        p.vy+=0.035;
+
+        p.life-=0.012;
+
+        if(p.life<=0){
+            particles.splice(i,1);
+            continue;
+        }
+
+        ctx.globalAlpha=p.life;
+
+        ctx.fillStyle=p.color;
+
+        ctx.shadowBlur=15;
+
+        ctx.shadowColor=p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,
+            p.y,
+            p.size,
+            0,
+            Math.PI*2
+        );
+
+        ctx.fill();
+    }
+
+    ctx.globalAlpha=1;
+
+    requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+
+function randomFirework(){
+
+    createFirework(
+
+        Math.random()*canvas.width,
+
+        Math.random()*canvas.height*0.8
+    );
+}
+
+/* Automatic fireworks */
+
+setInterval(randomFirework,900);
+
+
+/* FLOATING HEARTS */
+
+function createHeart(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.className="heart";
+
+    const emojis=[
+        "❤",
+        "💖",
+        "💛",
+        "✨",
+        "🎉",
+        "🎊"
+    ];
+
+    heart.innerText=emojis[
+        Math.floor(Math.random()*emojis.length)
+    ];
+
+    heart.style.left=
+        Math.random()*100+"vw";
+
+    heart.style.fontSize=
+        Math.random()*25+15+"px";
+
+    heart.style.animationDuration=
+        Math.random()*3+3+"s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,450);
+
+
+/* OPEN SURPRISE */
+
+function openSurprise(){
+
+    document.getElementById(
+        "surprise"
+    ).style.display="block";
+
+    for(let i=0;i<15;i++){
+
+        setTimeout(
+            randomFirework,
+            i*180
+        );
+    }
+
+    for(let i=0;i<60;i++){
+
+        setTimeout(
+            createHeart,
+            i*70
+        );
+    }
+}
+
+
+/* CLOSE SURPRISE */
+
+function closeSurprise(){
+
+    document.getElementById(
+        "surprise"
+    ).style.display="none";
+
+    for(let i=0;i<10;i++){
+
+        setTimeout(
+            randomFirework,
+            i*200
+        );
+    }
+}
+
+</script>
+
+</body>
+</html>
